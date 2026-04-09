@@ -1,0 +1,48 @@
+# Model configuration
+model:
+  # Model types to train
+  models:
+    - "random_forest"
+    - "xgboost"
+    - "neural_network"
+    - "ensemble"
+  
+  # Random Forest parameters
+  random_forest:
+    n_estimators: 100
+    max_depth: 10
+    min_samples_split: 5
+    min_samples_leaf: 2
+    random_state: 42
+  
+  # XGBoost parameters
+  xgboost:
+    n_estimators: 100
+    max_depth: 6
+    learning_rate: 0.1
+    subsample: 0.8
+    colsample_bytree: 0.8
+    random_state: 42
+  
+  # Neural Network parameters
+  neural_network:
+    hidden_sizes: [64, 32]
+    dropout_rate: 0.2
+    learning_rate: 0.001
+    batch_size: 32
+    epochs: 50
+    patience: 10
+    
+  # Ensemble parameters
+  ensemble:
+    voting: "soft"
+    weights: [0.3, 0.3, 0.4]  # RF, XGB, NN
+  
+  # Training parameters
+  training:
+    cv_folds: 5
+    scoring: "accuracy"
+    n_jobs: -1
+    
+  # Device configuration
+  device: "auto"  # auto, cpu, cuda, mps

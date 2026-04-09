@@ -1,0 +1,45 @@
+# Geospatial configuration
+geo:
+  # Coordinate Reference System
+  crs: "EPSG:4326"
+  
+  # Map visualization
+  map:
+    center_lat: 0
+    center_lon: 0
+    zoom_start: 2
+    
+    # Tile layers
+    tiles:
+      - "OpenStreetMap"
+      - "CartoDB positron"
+      - "CartoDB dark_matter"
+    
+    # Default tile
+    default_tile: "OpenStreetMap"
+  
+  # Spatial analysis
+  spatial:
+    # Buffer distances (in meters)
+    buffer_distances: [100, 500, 1000, 5000]
+    
+    # Grid parameters
+    grid_size: 0.01  # degrees
+    
+    # Spatial cross-validation
+    spatial_cv:
+      n_splits: 5
+      test_size: 0.2
+      
+  # Habitat-specific colors
+  habitat_colors:
+    Forest: "#228B22"
+    Grassland: "#9ACD32"
+    Wetland: "#4682B4"
+    Desert: "#F4A460"
+    Urban: "#696969"
+    
+  # Uncertainty visualization
+  uncertainty:
+    alpha: 0.6
+    colormap: "viridis"
